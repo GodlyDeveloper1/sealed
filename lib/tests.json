@@ -1,0 +1,151 @@
+{
+ "suites": [
+  {
+   "name": "AttackLabTest",
+   "tests": [
+    {
+     "name": "test_beforeTimelock_fails",
+     "ok": true
+    },
+    {
+     "name": "test_buyersCanSellWhileAPullIsWaiting",
+     "ok": true
+    },
+    {
+     "name": "test_changingTheRecipient_fails",
+     "ok": true
+    },
+    {
+     "name": "test_honestCreator_everySealedAction",
+     "ok": true
+    },
+    {
+     "name": "test_launch_needsAWorkingKey",
+     "ok": true
+    },
+    {
+     "name": "test_oldQueuedAction_expires",
+     "ok": true
+    },
+    {
+     "name": "test_oneFlippedBit_fails",
+     "ok": true
+    },
+    {
+     "name": "test_precompileOff_staysLockedAndSellingStillWorks",
+     "ok": true
+    },
+    {
+     "name": "test_queueSignature_cannotExecute",
+     "ok": true
+    },
+    {
+     "name": "test_recoveryKey_cancelsAThiefsPull",
+     "ok": true
+    },
+    {
+     "name": "test_recoveryKey_cannotTakeMoney",
+     "ok": true
+    },
+    {
+     "name": "test_recoveryKey_replacesALostKey",
+     "ok": true
+    },
+    {
+     "name": "test_replay_onAnotherChainFails",
+     "ok": true
+    },
+    {
+     "name": "test_replay_onAnotherVaultWithTheSameKeyFails",
+     "ok": true
+    },
+    {
+     "name": "test_replay_sameExecutionFails",
+     "ok": true
+    },
+    {
+     "name": "test_replay_sameQueueSignatureFails",
+     "ok": true
+    },
+    {
+     "name": "test_stolenWalletKey_cannotMoveDevTokensThroughTheToken",
+     "ok": true
+    },
+    {
+     "name": "test_stolenWalletKey_cannotQueueAPull",
+     "ok": true
+    },
+    {
+     "name": "test_stolenWalletKey_signingWithOwnPQKeyFails",
+     "ok": true
+    },
+    {
+     "name": "test_tryExecute_recordsTheBlock",
+     "ok": true
+    },
+    {
+     "name": "test_wrongSignature_onExecuteFails",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "InvariantTest",
+   "tests": [
+    {
+     "name": "invariant_okbIsFullyAccounted",
+     "ok": true
+    },
+    {
+     "name": "invariant_tokensAreFullyAccounted",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "name": "SaleTest",
+   "tests": [
+    {
+     "name": "testFuzz_everyoneCanExit",
+     "ok": true
+    },
+    {
+     "name": "testFuzz_roundTrip_neverProfits",
+     "ok": true
+    },
+    {
+     "name": "test_badge_isSoulbound",
+     "ok": true
+    },
+    {
+     "name": "test_firstBuy_isSealedNotPaidOut",
+     "ok": true
+    },
+    {
+     "name": "test_initializersAreLocked",
+     "ok": true
+    },
+    {
+     "name": "test_launch_rejectsBadParams",
+     "ok": true
+    },
+    {
+     "name": "test_launch_state",
+     "ok": true
+    },
+    {
+     "name": "test_reentrancy_blocked",
+     "ok": true
+    },
+    {
+     "name": "test_slippageAndDeadline",
+     "ok": true
+    },
+    {
+     "name": "test_sweep_onlyPaysTreasury",
+     "ok": true
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+# Sealed
+> Token launchpad on X Layer (chain 196). Creator powers need a post-quantum signature and public notice. Selling is always open. Not a safety rating.
+
+- [Agent guide](/agents.md): check and launch tokens over a JSON API
+- [Check a token](/api/seal/{token}): GET, live seal status
+- [All tokens](/api/tokens): GET
+- [Docs](/docs): how sealing works, precompile addresses, message format
+- [Security](/security): attack tests and known limits

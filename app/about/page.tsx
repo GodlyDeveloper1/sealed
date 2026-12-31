@@ -1,0 +1,5 @@
+import type { Metadata } from 'next';
+import { Head } from '@/components/ui';
+import { GITHUB, X_DEV } from '@/lib/chain';
+export const metadata: Metadata = { title: 'About' };
+export default function Page() { return <><Head title="Made by Diaguren Labs."><p>A software company building fast, dependable tools for businesses and the people who use them.</p></Head><div className="wrap body"><article className="prose"><h2>Why we built Sealed</h2><p>Most launches rest on one wallet key. If it is stolen, leaked or misused, the liquidity and team tokens go with it, and buyers find out last. X Layer can now check post-quantum signatures natively, so we moved those powers to a stronger key and put every use of them on a public clock.</p><h2>Who we are</h2><p>Oladokun Olumide, lead developer. Diaguren Labs is registered in Nigeria (RC 9187158).</p><div className="row"><a className="btn pad" style={{ color: '#050505', textDecoration: 'none' }} href={X_DEV} target="_blank" rel="noreferrer">Follow on X</a><a className="btn q" style={{ textDecoration: 'none' }} href={GITHUB} target="_blank" rel="noreferrer">GitHub</a></div></article></div></>; }
