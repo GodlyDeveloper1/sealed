@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
+import { mountSeal } from '@/lib/seal.js';
 import tests from '@/lib/tests.json';
 import { live, now, okb, quiet, readAll, span, type Seal } from '@/lib/read';
 import BreakIt from './BreakIt';
@@ -13,11 +14,11 @@ const clamp = (x: number) => Math.min(1, Math.max(0, x));
 function Story() {
   const story = useRef<HTMLElement>(null), stage = useRef<HTMLDivElement>(null), [b, setB] = useState(0), [h, setH] = useState(48);
   useEffect(() => {
-    let p = 0, off: any, gone = false;
+    let p = 0;
     const read = () => { const r = story.current!.getBoundingClientRect(); p = clamp(-r.top / (r.height - innerHeight)); setB(p < 0.13 ? 0 : p < 0.42 ? 1 : p < 0.74 ? 2 : 3); setH(Math.round(48 * (1 - clamp((p - 0.48) / 0.22)))); };
     addEventListener('scroll', read, { passive: true }); addEventListener('resize', read); read();
-    import('@/lib/scene.js').then((m) => { if (!gone) try { off = m.mountScene(stage.current, () => p, true); } catch { /* no WebGL */ } });
-    return () => { gone = true; removeEventListener('scroll', read); removeEventListener('resize', read); off?.(); };
+    const off = mountSeal(stage.current, () => p, { story: true });
+    return () => { removeEventListener('scroll', read); removeEventListener('resize', read); off(); };
   }, []);
   const c = (i: number) => `b ${b === i ? 'on' : ''}`;
   return <section id="story" ref={story}><div id="stage" ref={stage}>

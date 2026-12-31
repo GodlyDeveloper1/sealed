@@ -10,3 +10,4 @@ next-env.d.ts
 .vercel/
 *.sealed-key.json
 submission/
+tools/scene.js

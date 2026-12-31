@@ -1,6 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { mountSeal } from '@/lib/seal.js';
 import { status, STATUS, type Seal } from '@/lib/read';
 
 export const Mark = ({ size = 26, ink = '#fff', dot = '#ffc91f' }) => (
@@ -26,9 +27,7 @@ export function Seal3D({ q = 0, className = '', head = false }: { q?: number; cl
   const el = useRef<HTMLDivElement>(null), v = useRef(q);
   v.current = q;
   useEffect(() => {
-    let off: any, gone = false;
-    import('@/lib/scene.js').then((m) => { if (!gone && el.current) try { off = m.mountScene(el.current, () => v.current, false, head); } catch { /* no WebGL: the page works without it */ } });
-    return () => { gone = true; off?.(); };
+    return mountSeal(el.current, () => v.current, { head });
   }, [head]);
   return <div ref={el} className={`seal3d ${className}`} aria-hidden="true" />;
 }
