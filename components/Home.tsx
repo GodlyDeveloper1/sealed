@@ -34,7 +34,7 @@ export default function Home() {
   const value = seals.reduce((a, x) => a + BigInt(x.reserveOkb), 0n), blocked = seals.reduce((a, x) => a + x.blocked, 0);
   return <>
     <Story />
-    <section className="s" id="try"><div className="wrap"><Up as="h2">Go on, try to take the money.</Up><Up as="p" style={{ marginTop: 20, fontSize: 19, maxWidth: '36em' }}>Pick an attack. This page makes a real ML-DSA-65 signature in your browser and checks it, the same maths X Layer runs.</Up><BreakIt /></div></section>
+    <section className="s" id="try"><div className="wrap"><Up as="h2">Go on, try to take the money.</Up><Up as="p" style={{ marginTop: 20, fontSize: 19, maxWidth: '36em' }}>Pick an attack. This page makes a real ML-DSA-65 signature in your browser and checks it, the same maths X Layer runs.</Up><BreakIt /><Up style={{ marginTop: 28 }}><Link className="btn" style={{ background: '#050505', color: '#fff', padding: '0 26px' }} href="/forge">Or draw a fake signature yourself</Link></Up></div></section>
     <section className="s" id="token"><div className="wrap">
       <Up className="stats" style={{ marginBottom: 'clamp(80px,10vw,150px)' }}><div><b>{data ? data.total : '–'}</b><span>tokens launched</span></div><div><b>{data ? okb(value, 2) : '–'}</b><span>OKB sealed right now</span></div><div><b>{data ? blocked : '–'}</b><span>attacks blocked onchain</span></div></Up>
       <Up as="h2">See what a creator can do before you buy.</Up><Up as="p" style={{ marginTop: 20, maxWidth: '36em' }}>{s ? 'The newest launch, read live from X Layer.' : 'Sample token with made-up numbers. Real launches show here once they are onchain.'}</Up>

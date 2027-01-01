@@ -6,7 +6,7 @@ import { GITHUB, X_DEV } from '@/lib/chain';
 import { Mark } from './ui';
 import { WalletButton, WalletProvider } from './Wallet';
 
-const NAV = [['Launch', '/launch'], ['Explore', '/explore'], ['Verify', '/verify'], ['Security', '/security'], ['Docs', '/docs'], ['For agents', '/agents']];
+const NAV = [['Launch', '/launch'], ['Explore', '/explore'], ['Verify', '/verify'], ['Forge it', '/forge'], ['Security', '/security'], ['Docs', '/docs'], ['For agents', '/agents']];
 export default function Shell({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false), path = usePathname();
   useEffect(() => setOpen(false), [path]);
