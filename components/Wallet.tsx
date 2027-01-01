@@ -57,10 +57,12 @@ export function WalletProvider({ children }: { children: ReactNode }) {
     }
     return createWalletClient({ account: address, chain: xlayer, transport: custom(p) });
   }, [address]);
+  // X Layer costs about 0.02 gwei. Some wallets guess a tip fifty times higher, so always suggest the real price.
+  const fees = async () => { const g = await client.getGasPrice(); return { maxFeePerGas: g * 2n, maxPriorityFeePerGas: g / 20n }; };
   const done = async (hash: `0x${string}`) => { const r = await client.waitForTransactionReceipt({ hash }); if (r.status !== 'success') throw new Error('The transaction failed onchain.'); return hash; };
   // simulate first: a doomed transaction never reaches the wallet, so nobody pays gas for it
-  const send = async (tx: any) => { const c = await wallet(); await client.simulateContract({ account: address, ...tx }); return done(await c.writeContract(tx)); };
-  const deploy = async (tx: any) => done(await (await wallet()).deployContract(tx));
+  const send = async (tx: any) => { const c = await wallet(); await client.simulateContract({ account: address, ...tx }); return done(await c.writeContract({ ...tx, ...(await fees()) })); };
+  const deploy = async (tx: any) => done(await (await wallet()).deployContract({ ...tx, ...(await fees()) }));
 
   const Row = ({ name, tag, get, href }: any) => href
     ? <a className="wl" href={href} target="_blank" rel="noreferrer">{name}<span>{tag}</span></a>
