@@ -8,7 +8,7 @@ Entry for X Layer × Pump.fun: Post-Quantum Season.
 
 | | |
 |---|---|
-| Website | _add after Vercel deploy_ |
+| Website | https://sealed.diaguren.xyz |
 | SealedFactory (X Layer mainnet, 196) | _add after deployment_ |
 | Demo video | _add_ |
 | X | [@DiagurenDev](https://x.com/DiagurenDev) |

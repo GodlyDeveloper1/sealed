@@ -23,7 +23,7 @@ export default function Token({ address }: { address: string }) {
     <Creator s={s} reload={reload} />
   </div><div><Trade s={s} reload={reload} />
     <div className="card"><Badge moved={st === 'moved'} /><div className="kvs"><div><span>Token</span><b><a className="lnk" href={addrUrl(s.token)} target="_blank" rel="noreferrer">{short(s.token)}</a></b></div><div><span>Vault</span><b><a className="lnk" href={addrUrl(s.vault)} target="_blank" rel="noreferrer">{short(s.vault)}</a></b></div><div><span>Creator</span><b><a className="lnk" href={addrUrl(s.creator)} target="_blank" rel="noreferrer">{short(s.creator)}</a></b></div><div><span>Key type</span><b>ML-DSA-65{s.hasRecovery ? ' + SLH-DSA' : ''}</b></div><div><span>Key hash</span><b>{short(s.keyHash)}</b></div>{s.link && <div><span>Link</span><b><a className="lnk" href={s.link} target="_blank" rel="noreferrer nofollow">{new URL(s.link).hostname}</a></b></div>}</div>
-      <a className="btn pad" target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(`${SITE}/token/${s.token}`)}`}>Share on X</a><a className="btn q" href={`/api/card/${s.token}`} target="_blank" rel="noreferrer">Open share card</a></div>
+      <a className="btn pad" target="_blank" rel="noreferrer" href={`https://x.com/intent/post?text=${encodeURIComponent(text)}&url=${encodeURIComponent(`${typeof window === 'undefined' ? SITE : location.origin}/token/${s.token}`)}`}>Share on X</a><a className="btn q" href={`/api/card/${s.token}`} target="_blank" rel="noreferrer">Open share card</a></div>
     <Attack s={s} reload={reload} />
   </div></div></div>;
 }
