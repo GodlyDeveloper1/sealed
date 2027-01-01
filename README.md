@@ -9,7 +9,7 @@ Entry for X Layer × Pump.fun: Post-Quantum Season.
 | | |
 |---|---|
 | Website | https://sealed.diaguren.xyz |
-| SealedFactory (X Layer mainnet, 196) | _add after deployment_ |
+| SealedFactory (X Layer mainnet, 196) | [`0x35C1dAdBeabe449a64823449dacAe148374eCe26`](https://www.okx.com/web3/explorer/xlayer/address/0x35C1dAdBeabe449a64823449dacAe148374eCe26) ([deployment tx](https://www.okx.com/web3/explorer/xlayer/tx/0xcb47d67c965c930335b130451ced5dac80beb3fe8a9429d2c376a41b55486c88)) |
 | Demo video | _add_ |
 | X | [@DiagurenDev](https://x.com/DiagurenDev) |
 
@@ -79,7 +79,7 @@ npm run dev
 Full browser test (needs Foundry and Chrome; edit the Chrome path in `e2e/run.mjs`): start `anvil --chain-id 196`, then `node e2e/chain.mjs`, build and start the site with `NEXT_PUBLIC_RPC_URL=http://127.0.0.1:8546` and `NEXT_PUBLIC_FACTORY=0x5FbDB2315678afecb367f032d93F642f64180aa3`, then `node e2e/run.mjs`.
 
 ## Deploying
-Contracts are deployed from a browser wallet at `/deploy`, which shows the exact cost first. No private key is used in a terminal or stored in a file. Then set `NEXT_PUBLIC_FACTORY` in Vercel and redeploy.
+Contracts are deployed from a browser wallet at `/deploy`, which shows the exact cost first. No private key is used in a terminal or stored in a file. The live address is the default in `lib/chain.ts`; `NEXT_PUBLIC_FACTORY` overrides it.
 
 ## Agents
 See [`/agents.md`](public/agents.md) and [`/llms.txt`](public/llms.txt).

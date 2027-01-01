@@ -2,7 +2,8 @@ import { createPublicClient, defineChain, fallback, http } from 'viem';
 
 const id = Number(process.env.NEXT_PUBLIC_CHAIN_ID || 196);
 const rpcs = (process.env.NEXT_PUBLIC_RPC_URL || 'https://rpc.xlayer.tech,https://xlayerrpc.okx.com').split(',');
-export const FACTORY = (process.env.NEXT_PUBLIC_FACTORY || '') as `0x${string}` | '';
+// Live on X Layer mainnet since 2 January 2027. Set NEXT_PUBLIC_FACTORY only to use a different one.
+export const FACTORY = (process.env.NEXT_PUBLIC_FACTORY || '0x35C1dAdBeabe449a64823449dacAe148374eCe26') as `0x${string}` | '';
 export const SITE = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000');
 export const GITHUB = 'https://github.com/GodlyDeveloper1';
 export const X_DEV = 'https://x.com/DiagurenDev';
