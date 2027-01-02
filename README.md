@@ -10,7 +10,7 @@ Entry for X Layer × Pump.fun: Post-Quantum Season.
 |---|---|
 | Website | https://sealed.diaguren.xyz |
 | SealedFactory (X Layer mainnet, 196) | [`0x35C1dAdBeabe449a64823449dacAe148374eCe26`](https://www.okx.com/web3/explorer/xlayer/address/0x35C1dAdBeabe449a64823449dacAe148374eCe26) ([deployment tx](https://www.okx.com/web3/explorer/xlayer/tx/0xcb47d67c965c930335b130451ced5dac80beb3fe8a9429d2c376a41b55486c88)) |
-| Demo video | _add_ |
+| Demo video | [Watch, 1:56](https://youtu.be/bJLaNTiMHc4) |
 | X | [@DiagurenDev](https://x.com/DiagurenDev) |
 
 ## The problem
@@ -56,7 +56,7 @@ Source: `pqc/js/README.md` in [okx/xlayer-sdk](https://github.com/okx/xlayer-sdk
 | `PQ` | Calls the two precompiles. |
 
 ## Transactions
-_Add mainnet links: deploy, first launch, blocked attack, announced action, executed action._
+- [Factory deployment](https://www.okx.com/web3/explorer/xlayer/tx/0xcb47d67c965c930335b130451ced5dac80beb3fe8a9429d2c376a41b55486c88), 2 January 2027
 
 ## Verify it yourself
 1. **The chain:** open `/verify` and press "Ask the chain". It checks good and broken signatures on both precompiles. Read only.
